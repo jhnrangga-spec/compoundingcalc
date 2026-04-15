@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Memahami keajaiban compounding — investasi, skill, dan pembelajaran. Dengan kalkulator interaktif." />
+    <title>The Magic of Compounding — Keajaiban Bunga Berbunga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="noise"></div>
+
+    <!-- NAVBAR -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#top" class="logo">
+                <span class="logo-mark">∞</span>
+                <span class="logo-text">Compounding</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#story">Cerita</a></li>
+                <li><a href="#calculator">Kalkulator</a></li>
+                <li><a href="#skills">Skill 1%</a></li>
+                <li><a href="#learn">Belajar</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="top" class="hero">
+        <div class="hero-inner">
+            <p class="eyebrow">Keajaiban Dunia Ke-8</p>
+            <h1 class="hero-title">
+                Pertumbuhan yang <em>tak kasat mata</em>,<br />
+                hasil yang <em>mengubah hidup</em>.
+            </h1>
+            <p class="hero-sub">
+                Compounding adalah rahasia di balik kekayaan, keahlian, dan pengetahuan.
+                Kecil di awal, luar biasa di akhir. Mari kita lihat bagaimana matematika
+                sederhana bisa menciptakan keajaiban.
+            </p>
+            <div class="hero-cta">
+                <a href="#calculator" class="btn btn-primary">Coba Kalkulator</a>
+                <a href="#story" class="btn btn-ghost">Pelajari Dulu</a>
+            </div>
+
+            <blockquote class="quote">
+                <p>"Compound interest is the eighth wonder of the world. He who understands it, earns it; he who doesn't, pays it."</p>
+                <cite>— Albert Einstein</cite>
+            </blockquote>
+        </div>
+        <div class="hero-orb" aria-hidden="true"></div>
+    </header>
+
+    <!-- STORY -->
+    <section id="story" class="section story">
+        <div class="container">
+            <p class="section-label">01 — Kisah Klasik</p>
+            <h2 class="section-title">Sekoin yang digandakan selama 30 hari</h2>
+            <p class="section-lead">
+                Pilih: Rp 100 juta sekarang, atau 1 rupiah yang digandakan setiap hari
+                selama 30 hari. Mana yang lebih menggiurkan?
+            </p>
+
+            <div class="story-grid">
+                <div class="story-card">
+                    <h3>Pilihan A</h3>
+                    <p class="story-amount">Rp 100.000.000</p>
+                    <p class="story-desc">Uang langsung di tangan. Aman, pasti, bisa dipakai sekarang juga.</p>
+                </div>
+                <div class="story-card highlight">
+                    <h3>Pilihan B — Hari ke-30</h3>
+                    <p class="story-amount" id="pennyResult">Rp 1.073.741.824</p>
+                    <p class="story-desc">
+                        1 rupiah digandakan 30x. <strong>10x lebih besar</strong> dari pilihan A.
+                        Itulah daya pertumbuhan eksponensial.
+                    </p>
+                </div>
+            </div>
+
+            <div class="story-chart">
+                <canvas id="pennyChart" aria-label="Grafik pertumbuhan penggandaan"></canvas>
+            </div>
+            <p class="caption">
+                Perhatikan: 20 hari pertama terlihat lambat. Lompatan nyata terjadi di 10 hari terakhir.
+                Itulah sebabnya banyak orang menyerah sebelum compounding bekerja.
+            </p>
+        </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section id="calculator" class="section calculator">
+        <div class="container">
+            <p class="section-label">02 — Alat Interaktif</p>
+            <h2 class="section-title">Kalkulator Compound Interest</h2>
+            <p class="section-lead">
+                Lihat seberapa besar uangmu bisa tumbuh. Ubah angka-angka ini dan
+                saksikan keajaibannya secara real-time.
+            </p>
+
+            <div class="calc-wrapper">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="principal">Modal Awal</label>
+                        <div class="input-wrap">
+                            <span class="prefix">Rp</span>
+                            <input type="number" id="principal" value="10000000" min="0" />
+                        </div>
+                        <input type="range" id="principalRange" min="0" max="100000000" step="1000000" value="10000000" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="monthly">Setoran Bulanan</label>
+                        <div class="input-wrap">
+                            <span class="prefix">Rp</span>
+                            <input type="number" id="monthly" value="1000000" min="0" />
+                        </div>
+                        <input type="range" id="monthlyRange" min="0" max="10000000" step="100000" value="1000000" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rate">Return Tahunan <span id="rateDisplay">8%</span></label>
+                        <input type="range" id="rate" min="1" max="30" step="0.5" value="8" />
+                        <div class="preset-row">
+                            <button type="button" class="preset" data-rate="4">Deposito 4%</button>
+                            <button type="button" class="preset" data-rate="8">Reksadana 8%</button>
+                            <button type="button" class="preset" data-rate="12">Saham 12%</button>
+                            <button type="button" class="preset" data-rate="20">Agresif 20%</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="years">Lama Investasi <span id="yearsDisplay">20 tahun</span></label>
+                        <input type="range" id="years" min="1" max="50" step="1" value="20" />
+                    </div>
+                </div>
+
+                <div class="calc-results">
+                    <div class="result-card primary">
+                        <p class="result-label">Nilai Akhir</p>
+                        <p class="result-value" id="finalValue">Rp 0</p>
+                    </div>
+                    <div class="result-row">
+                        <div class="result-card">
+                            <p class="result-label">Total Setoran</p>
+                            <p class="result-value-sm" id="totalContribution">Rp 0</p>
+                        </div>
+                        <div class="result-card accent">
+                            <p class="result-label">Keuntungan Bunga</p>
+                            <p class="result-value-sm" id="totalInterest">Rp 0</p>
+                        </div>
+                    </div>
+                    <div class="multiplier">
+                        <span>Uangmu berkembang</span>
+                        <strong id="multiplier">0x</strong>
+                        <span>lipat</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-chart">
+                <canvas id="growthChart" aria-label="Grafik pertumbuhan investasi"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILL 1% -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <p class="section-label">03 — Skill & Habit</p>
+            <h2 class="section-title">Jadi 1% lebih baik, setiap hari</h2>
+            <p class="section-lead">
+                James Clear dalam <em>Atomic Habits</em> menulis: perbaikan kecil yang konsisten
+                menciptakan hasil luar biasa. Geser slider di bawah — lihat bedanya.
+            </p>
+
+            <div class="skill-wrapper">
+                <div class="skill-control">
+                    <label for="skillRate">Perbaikan harian: <strong id="skillRateLabel">1%</strong></label>
+                    <input type="range" id="skillRate" min="-2" max="3" step="0.1" value="1" />
+                    <div class="skill-outputs">
+                        <div class="skill-output">
+                            <p class="skill-label">Setelah 1 bulan</p>
+                            <p class="skill-value" id="skill30">1.35x</p>
+                        </div>
+                        <div class="skill-output">
+                            <p class="skill-label">Setelah 6 bulan</p>
+                            <p class="skill-value" id="skill180">6.05x</p>
+                        </div>
+                        <div class="skill-output hero-out">
+                            <p class="skill-label">Setelah 1 tahun</p>
+                            <p class="skill-value" id="skill365">37.78x</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-visual">
+                    <canvas id="skillChart" aria-label="Grafik pertumbuhan skill"></canvas>
+                </div>
+            </div>
+
+            <div class="comparison">
+                <div class="comp-card win">
+                    <p class="comp-emoji">↗</p>
+                    <p class="comp-title">+1% setiap hari</p>
+                    <p class="comp-result">37.78x lebih baik</p>
+                    <p class="comp-desc">Membaca 20 menit, latihan ringan, refleksi harian.</p>
+                </div>
+                <div class="comp-card lose">
+                    <p class="comp-emoji">↘</p>
+                    <p class="comp-title">−1% setiap hari</p>
+                    <p class="comp-result">0.03x — nyaris nol</p>
+                    <p class="comp-desc">Kebiasaan kecil yang merusak juga ter-compound.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="learn" class="section learn">
+        <div class="container">
+            <p class="section-label">04 — Di Luar Uang</p>
+            <h2 class="section-title">Compounding bukan hanya soal uang</h2>
+            <p class="section-lead">
+                Apa pun yang bertumbuh di atas pondasi sebelumnya akan mengalami compounding.
+                Berikut contohnya dalam hidup kita.
+            </p>
+
+            <div class="card-grid">
+                <article class="info-card">
+                    <div class="card-icon">📚</div>
+                    <h3>Pengetahuan</h3>
+                    <p>
+                        Baca 20 halaman/hari = 30 buku/tahun. Setiap buku membuat buku berikutnya
+                        lebih mudah dipahami — konsep bertumpuk, analogi bertambah, wawasan melebar.
+                    </p>
+                    <p class="card-stat">30 buku × 10 tahun = <strong>300 buku</strong></p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">💪</div>
+                    <h3>Kesehatan</h3>
+                    <p>
+                        Jalan kaki 10 menit setelah makan. Tidur 15 menit lebih awal. Minum air
+                        satu gelas lebih banyak. Efeknya tak terasa hari ini — tapi 10 tahun lagi
+                        tubuhmu akan berterima kasih.
+                    </p>
+                    <p class="card-stat">Konsistensi > Intensitas</p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Relasi</h3>
+                    <p>
+                        Kirim 1 pesan baik per hari ke orang yang kamu sayangi. Dalam setahun:
+                        365 momen koneksi. Jaringan tumbuh secara eksponensial — teman dari teman
+                        membuka pintu yang tak terduga.
+                    </p>
+                    <p class="card-stat">Jaringan = <strong>n²</strong></p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">✍️</div>
+                    <h3>Karya</h3>
+                    <p>
+                        1 tulisan/minggu = 52 tulisan/tahun. Setiap tulisan mengajarkanmu menulis
+                        lebih baik, menarik audiens, dan membuka peluang. Audiens pun ter-compound
+                        dari word of mouth.
+                    </p>
+                    <p class="card-stat">Showing up > Perfection</p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Reputasi</h3>
+                    <p>
+                        Setiap janji yang ditepati, setiap pekerjaan berkualitas — semua ter-simpan
+                        di "rekening reputasi". Butuh bertahun-tahun menabung, tapi bunganya berupa
+                        kepercayaan yang membuka banyak kesempatan.
+                    </p>
+                    <p class="card-stat">Dibangun seumur hidup, hilang dalam sehari</p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">🌱</div>
+                    <h3>Investasi</h3>
+                    <p>
+                        Warren Buffett mendapatkan 99% kekayaannya setelah usia 50. Bukan karena
+                        tiba-tiba jenius — tapi karena bola salju sudah berputar puluhan tahun.
+                        <strong>Waktu adalah sekutu terbesar compounding.</strong>
+                    </p>
+                    <p class="card-stat">Mulai sekarang, bukan besok</p>
+                </article>
+            </div>
+
+            <div class="principles">
+                <h3>3 Prinsip Agar Compounding Bekerja</h3>
+                <ol>
+                    <li>
+                        <strong>Mulai sekarang juga.</strong> Waktu adalah bahan bakar utama.
+                        Mulai Rp 500rb/bulan di usia 25 lebih dahsyat daripada Rp 2jt/bulan di usia 40.
+                    </li>
+                    <li>
+                        <strong>Jangan memutus rantai.</strong> Satu tahun berhenti berinvestasi
+                        atau berhenti belajar bisa setara dengan 5 tahun kemajuan yang hilang.
+                    </li>
+                    <li>
+                        <strong>Sabar melewati "lembah datar".</strong> Hasil compounding baru
+                        terlihat dramatis di tahun-tahun akhir. Kebanyakan orang menyerah tepat
+                        sebelum bagian terbaiknya.
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-quote">
+                "The most powerful force in the universe is compound interest."
+            </p>
+            <p class="footer-meta">
+                Dibangun dengan ♡ untuk siapa pun yang ingin percaya pada kekuatan konsistensi.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
